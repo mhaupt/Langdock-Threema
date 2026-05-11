@@ -1,0 +1,78 @@
+{
+  "id": "b0596a5a-afb6-483a-8a4a-888a0c888ea7",
+  "name": "Threema",
+  "color": "#5a87fc",
+  "description": "Integration with Threema Gateway for sending messages.",
+  "authType": "API_KEY",
+  "integrationType": "API",
+  "authFields": [
+    {
+      "slug": "secret",
+      "label": "Secret",
+      "description": "The secret for your Threema Gateway ID.",
+      "placeholder": null,
+      "type": "TEXT",
+      "required": true,
+      "maxLength": null
+    },
+    {
+      "slug": "threemaId",
+      "label": "Threema ID",
+      "description": "Your Threema Gateway ID. It starts with a '*' and is eight characters long in total.",
+      "placeholder": null,
+      "type": "TEXT",
+      "required": true,
+      "maxLength": 8
+    }
+  ],
+  "actions": [
+    {
+      "slug": "retrieve_credits",
+      "name": "Retrieve Credits",
+      "description": "Retrieve the remaining credits in a Threema Gateway account.",
+      "nativeActionType": "NONE",
+      "actionType": "API",
+      "requiresConfirmation": false,
+      "inputFields": []
+    },
+    {
+      "slug": "send_message",
+      "name": "Send Message",
+      "description": "Sends a simple text message via the Threema Gateway using form-encoded parameters (to, text, from, secret).",
+      "nativeActionType": "NONE",
+      "actionType": "API",
+      "requiresConfirmation": false,
+      "inputFields": [
+        {
+          "slug": "text",
+          "label": "Text",
+          "description": "The text of the message you want to send to the recipient.",
+          "placeholder": "",
+          "type": "TEXT",
+          "required": true,
+          "options": null,
+          "allowMultiSelect": null,
+          "allowMultiFile": false,
+          "maxLength": null,
+          "jsonSchema": null,
+          "order": 6
+        },
+        {
+          "slug": "to",
+          "label": "To",
+          "description": "The recipient's 8-character Threema ID.",
+          "placeholder": "",
+          "type": "TEXT",
+          "required": true,
+          "options": null,
+          "allowMultiSelect": null,
+          "allowMultiFile": false,
+          "maxLength": 8,
+          "jsonSchema": null,
+          "order": 5
+        }
+      ]
+    }
+  ],
+  "triggers": []
+}
